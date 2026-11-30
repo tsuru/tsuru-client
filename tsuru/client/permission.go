@@ -11,6 +11,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/spf13/pflag"
@@ -525,6 +526,7 @@ func (c *RoleDefaultAdd) Info() *cmd.Info {
 	for eventName := range permTypes.RoleEventMap {
 		usage = append(usage, fmt.Sprintf("[--%s <role name>]...", eventName))
 	}
+	slices.Sort(usage) // map order is random; keeps help and generated docs stable
 	info.Usage = fmt.Sprintf("%s %s", info.Usage, strings.Join(usage, " "))
 	return info
 }
@@ -584,6 +586,7 @@ func (c *RoleDefaultRemove) Info() *cmd.Info {
 	for eventName := range permTypes.RoleEventMap {
 		usage = append(usage, fmt.Sprintf("[--%s <role name>]...", eventName))
 	}
+	slices.Sort(usage) // map order is random; keeps help and generated docs stable
 	info.Usage = fmt.Sprintf("%s %s", info.Usage, strings.Join(usage, " "))
 	return info
 }
